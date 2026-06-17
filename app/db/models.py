@@ -2,7 +2,7 @@ import uuid
 from datetime import datetime, timezone
 
 from sqlalchemy import (
-    Column, String, Text, DateTime, ForeignKey, Enum as SAEnum, UniqueConstraint
+    Column, String, Text, DateTime, ForeignKey, Enum as SAEnum
 )
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship, declarative_base
