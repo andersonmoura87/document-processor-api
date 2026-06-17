@@ -12,9 +12,9 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    logger.info("🚀 %s v%s started", settings.APP_NAME, settings.APP_VERSION)
+    logger.info("%s v%s started", settings.APP_NAME, settings.APP_VERSION)
     yield
-    logger.info("🛑 %s shutting down", settings.APP_NAME)
+    logger.info("%s shutting down", settings.APP_NAME)
 
 
 app = FastAPI(

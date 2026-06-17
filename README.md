@@ -1,5 +1,7 @@
 # Document Processor API
 
+[![CI](https://github.com/andersonmoura87/document-processor-api/actions/workflows/ci.yml/badge.svg)](https://github.com/andersonmoura87/document-processor-api/actions/workflows/ci.yml)
+
 API RESTful para processamento de documentos (PDF e páginas web), com cadastro de clientes, extração de conteúdo e autenticação JWT.
 
 ## Stack
@@ -47,20 +49,11 @@ source .venv/bin/activate  # Windows: .venv\Scripts\activate
 # 2. Instale as dependências
 pip install -r requirements.txt
 
-# 3. Configure variáveis de ambiente
-# Crie um arquivo .env na raiz do projeto com as seguintes variáveis:
-# APP_NAME="Document Processor API"
-# APP_VERSION="1.0.0"
-# DEBUG=True
-# DATABASE_URL="postgresql://user:password@host:port/database" # Ex: postgresql://postgres:postgres@localhost:5432/document_processor
-# SECRET_KEY="your-super-secret-key-change-it-in-production"
-# ALGORITHM="HS256"
-# ACCESS_TOKEN_EXPIRE_MINUTES=60
-# MAX_PDF_SIZE_MB=10
-# UPLOAD_DIR="./uploads"
-
-# Para desenvolvimento local sem PostgreSQL, você pode usar SQLite:
-# DATABASE_URL="sqlite:///./sql_app.db"
+# 3. Configure as variáveis de ambiente
+cp .env.example .env
+# edite as variáveis conforme seu ambiente (DATABASE_URL, SECRET_KEY, etc.)
+# Para desenvolvimento local sem PostgreSQL, use SQLite no .env:
+#   DATABASE_URL="sqlite:///./sql_app.db"
 
 # 4. Inicie a aplicação
 uvicorn app.main:app --reload
